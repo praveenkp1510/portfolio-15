@@ -1,210 +1,285 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { personalInfo } from '../../data/personalInfo';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { useMotion } from '../../hooks/useMotion';
+import { MOTION_CONFIG } from '../../config/motion';
+import { Magnetic } from '../motion/Magnetic';
+import { ResumeButton } from './ResumeButton';
 
 export const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const {
+    scrollDirection,
+    isScrolled,
+    activeSection,
+    scrollTo,
+    prefersReducedMotion,
+  } = useMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { id: 'home', label: 'home', isRoute: true, path: '/' },
-    { id: 'projects', label: 'projects', isRoute: true, path: '/projects' },
-    { id: 'skills', label: 'skills', isRoute: false, hash: '#skills' },
     { id: 'about-me', label: 'about-me', isRoute: false, hash: '#about-me' },
-    { id: 'contacts', label: 'contacts', isRoute: false, hash: '#contacts' }
+    { id: 'skills', label: 'skills', isRoute: false, hash: '#skills' },
+    { id: 'projects', label: 'projects', isRoute: true, path: '/projects' },
+    { id: 'experience', label: 'experience', isRoute: false, hash: '#experience' },
+    { id: 'contacts', label: 'contacts', isRoute: false, hash: '#contacts' },
   ];
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (item) => {
     setMobileMenuOpen(false);
     if (item.isRoute) {
-      navigate(item.path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      if (location.pathname !== '/') {
-        navigate('/' + item.hash);
+      if (location.pathname === item.path) {
+        scrollTo(0);
       } else {
-        const element = document.getElementById(item.id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
+        navigate(item.path);
+        scrollTo(0);
       }
+      return;
+    }
+
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        scrollTo(item.id);
+      }, 260);
+    } else {
+      scrollTo(item.id);
     }
   };
 
   const isActive = (item) => {
-    if (item.id === 'projects') {
-      return location.pathname === '/projects';
+    if (location.pathname === '/projects') {
+      return item.id === 'projects';
     }
-    if (item.id === 'home') {
-      return location.pathname === '/' && !location.hash;
-    }
-    return false;
+    return activeSection === item.id;
   };
 
-  const menuVariants = {
+  const shouldHideNavbar =
+    !mobileMenuOpen && isScrolled && scrollDirection === 'down' && !prefersReducedMotion;
+
+  const overlayVariants = {
     closed: {
       opacity: 0,
-      height: 0,
-      transition: {
-        duration: 0.25,
-        ease: 'easeInOut',
-        when: 'afterChildren'
-      }
+      clipPath: prefersReducedMotion ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)',
+      transition: { duration: 0.3, ease: MOTION_CONFIG.ease, when: 'afterChildren' },
     },
     open: {
       opacity: 1,
-      height: 'auto',
+      clipPath: 'inset(0 0 0% 0)',
       transition: {
-        duration: 0.3,
-        ease: 'easeOut',
+        duration: 0.42,
+        ease: MOTION_CONFIG.ease,
         staggerChildren: 0.06,
-        delayChildren: 0.05
-      }
-    }
+        delayChildren: 0.1,
+      },
+    },
   };
 
   const menuItemVariants = {
-    closed: { opacity: 0, x: -15 },
-    open: { opacity: 1, x: 0, transition: { duration: 0.25 } }
+    closed: { opacity: 0, y: 18 },
+    open: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.35, ease: MOTION_CONFIG.ease },
+    },
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#282C33]/95 backdrop-blur-md border-b border-[#ABB2BF]/15">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        
-        {/* Logo / Name with smooth spin hover */}
-        <Link 
-          to="/" 
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-2.5 group cursor-pointer"
-        >
-          {/* Retro Geometric Logo Icon */}
-          <div className="w-5 h-5 border-2 border-[#C778DD] rotate-45 flex items-center justify-center group-hover:rotate-[225deg] transition-transform duration-500 shadow-[0_0_8px_rgba(199,120,221,0.4)]">
-            <div className="w-1.5 h-1.5 bg-white" />
-          </div>
-          <span className="font-bold text-white text-base tracking-wide font-mono group-hover:text-[#C778DD] transition-colors">
-            {personalInfo.shortName || 'Praveen'}
-          </span>
-        </Link>
-
-        {/* Desktop Nav Items */}
-        <nav className="hidden md:flex items-center gap-8 font-mono text-sm">
-          {navItems.map((item) => {
-            const active = isActive(item);
-            return (
-              <motion.button
-                key={item.id}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => handleNavClick(item)}
-                className={`relative py-1 transition-colors hover:text-white cursor-pointer ${
-                  active ? 'text-white font-semibold' : 'text-[#ABB2BF]'
-                }`}
-              >
-                <span className="text-[#C778DD]">#</span>
-                <span>{item.label}</span>
-                {active && (
-                  <motion.div
-                    layoutId="navbarActiveIndicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#C778DD] shadow-[0_0_8px_rgba(199,120,221,0.8)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </motion.button>
-            );
-          })}
-        </nav>
-
-        {/* Mobile Hamburger Menu Toggle with Motion feedback */}
-        <motion.button
-          whileTap={{ scale: 0.88 }}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-[#ABB2BF] hover:text-white cursor-pointer transition-colors focus:outline-none"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? (
-            <HiX className="w-6 h-6 text-[#C778DD]" />
-          ) : (
-            <HiMenu className="w-6 h-6" />
-          )}
-        </motion.button>
-
-      </div>
-
-      {/* Mobile Menu Dropdown with Staggered Framer Motion */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div 
-            variants={menuVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
-            className="md:hidden overflow-hidden bg-[#23272e] border-b border-[#ABB2BF]/20 px-6 py-5 font-mono text-sm shadow-xl"
+    <>
+      <Motion.header
+        initial={false}
+        animate={{ y: shouldHideNavbar ? '-100%' : '0%' }}
+        transition={{ duration: 0.35, ease: MOTION_CONFIG.ease }}
+        className={`sticky top-0 z-50 transition-colors duration-300 border-b ${
+          isScrolled
+            ? 'bg-[#282C33]/95 border-[#ABB2BF]/20 shadow-[0_8px_30px_rgba(0,0,0,0.28)]'
+            : 'bg-[#282C33] border-[#ABB2BF]/10'
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+          {/* Logo / Name */}
+          <Link
+            to="/"
+            onClick={() => scrollTo(0)}
+            className="flex items-center gap-2.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C778DD] flex-shrink-0"
           >
-            <div className="text-[11px] text-[#C778DD]/80 mb-3 pb-1 border-b border-[#ABB2BF]/10">
-              // menu.sh
+            <div className="w-5 h-5 border-2 border-[#C778DD] rotate-45 flex items-center justify-center group-hover:rotate-[225deg] transition-transform duration-500 shadow-[0_0_8px_rgba(199,120,221,0.4)]">
+              <div className="w-1.5 h-1.5 bg-white" />
             </div>
+            <span className="font-bold text-white text-base tracking-wide font-mono group-hover:text-[#C778DD] transition-colors">
+              {personalInfo.shortName || 'Praveen'}
+            </span>
+          </Link>
 
-            <div className="space-y-2">
+          {/* Desktop Nav Items + Resume CTA */}
+          <div className="hidden lg:flex items-center gap-6">
+            <nav aria-label="Main navigation" className="flex items-center gap-6 font-mono text-sm">
               {navItems.map((item) => {
                 const active = isActive(item);
                 return (
-                  <motion.button
-                    variants={menuItemVariants}
-                    whileTap={{ scale: 0.97, x: 4 }}
+                  <button
                     key={item.id}
+                    type="button"
                     onClick={() => handleNavClick(item)}
-                    className={`flex items-center gap-2 w-full text-left py-2 px-2 rounded transition-colors ${
-                      active 
-                        ? 'text-white bg-[#C778DD]/15 font-semibold' 
-                        : 'text-[#ABB2BF] hover:text-white hover:bg-white/[0.04]'
+                    aria-current={active ? 'page' : undefined}
+                    className={`nav-link-underline relative py-1 transition-colors hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C778DD] whitespace-nowrap ${
+                      active ? 'text-white font-semibold' : 'text-[#ABB2BF]'
                     }`}
                   >
                     <span className="text-[#C778DD]">#</span>
                     <span>{item.label}</span>
-                  </motion.button>
+                    {active && (
+                      <Motion.div
+                        layoutId="navbarActiveIndicator"
+                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#C778DD] shadow-[0_0_8px_rgba(199,120,221,0.8)]"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </button>
                 );
               })}
+            </nav>
+
+            <ResumeButton variant="compact" label="Resume" />
+          </div>
+
+          {/* Mobile Hamburger Menu Toggle */}
+          <Motion.button
+            type="button"
+            whileTap={{ scale: 0.88 }}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden relative z-[60] p-2 text-[#ABB2BF] hover:text-white cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#C778DD]"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <HiX className="w-6 h-6 text-[#C778DD]" />
+            ) : (
+              <HiMenu className="w-6 h-6" />
+            )}
+          </Motion.button>
+        </div>
+      </Motion.header>
+
+      {/* Full-Screen Animated Mobile Menu Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <Motion.div
+            variants={overlayVariants}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="lg:hidden fixed inset-0 z-40 bg-[#282C33]/98 backdrop-blur-xl pt-24 pb-8 px-6 font-mono flex flex-col justify-between overflow-y-auto"
+          >
+            <div className="space-y-6">
+              <div className="text-xs text-[#C778DD]/80 pb-2 border-b border-[#ABB2BF]/15 flex items-center justify-between">
+                <span>// menu.sh</span>
+                <span className="text-[#ABB2BF]/60">esc to close</span>
+              </div>
+
+              <nav className="flex flex-col space-y-2">
+                {navItems.map((item, idx) => {
+                  const active = isActive(item);
+                  return (
+                    <Motion.button
+                      key={item.id}
+                      type="button"
+                      variants={menuItemVariants}
+                      whileTap={{ scale: 0.98, x: 4 }}
+                      onClick={() => handleNavClick(item)}
+                      className={`flex items-center justify-between w-full text-left py-3 px-3 border transition-colors ${
+                        active
+                          ? 'text-white border-[#C778DD] bg-[#C778DD]/15 font-semibold'
+                          : 'text-[#ABB2BF] border-transparent hover:border-[#ABB2BF]/30 hover:text-white hover:bg-white/[0.03]'
+                      }`}
+                    >
+                      <span className="text-xl flex items-center gap-1.5">
+                        <span className="text-[#C778DD]">#</span>
+                        <span>{item.label}</span>
+                      </span>
+                      <span className="text-xs text-[#ABB2BF]/50">0{idx + 1}</span>
+                    </Motion.button>
+                  );
+                })}
+              </nav>
+
+              <Motion.div variants={menuItemVariants} className="pt-2">
+                <ResumeButton variant="primary" label="Download Resume" className="w-full" />
+              </Motion.div>
             </div>
 
-            {/* Quick Mobile Social Bar */}
-            <div className="pt-4 mt-3 border-t border-[#ABB2BF]/15 flex items-center justify-between text-xs text-[#ABB2BF]">
-              <span className="text-[11px] text-[#ABB2BF]/70">// connect:</span>
+            {/* Bottom Social Strip */}
+            <Motion.div
+              variants={menuItemVariants}
+              className="pt-6 border-t border-[#ABB2BF]/20 flex items-center justify-between text-xs text-[#ABB2BF]"
+            >
+              <span className="text-[#ABB2BF]/70">// connect</span>
               <div className="flex items-center gap-4">
-                <motion.a
-                  whileTap={{ scale: 0.85 }}
-                  href={personalInfo.contact.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-1 text-[#ABB2BF] hover:text-[#C778DD]"
-                >
-                  <FaGithub className="w-4 h-4" />
-                </motion.a>
-                <motion.a
-                  whileTap={{ scale: 0.85 }}
-                  href={personalInfo.contact.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-1 text-[#ABB2BF] hover:text-[#C778DD]"
-                >
-                  <FaLinkedin className="w-4 h-4" />
-                </motion.a>
-                <motion.a
-                  whileTap={{ scale: 0.85 }}
-                  href={`mailto:${personalInfo.contact.email}`}
-                  className="p-1 text-[#ABB2BF] hover:text-[#C778DD]"
-                >
-                  <FaEnvelope className="w-4 h-4" />
-                </motion.a>
+                <Magnetic strength={0.2}>
+                  <a
+                    href={personalInfo.contact.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                    className="p-2 border border-[#ABB2BF]/30 text-[#ABB2BF] hover:text-[#C778DD] hover:border-[#C778DD] transition-colors"
+                  >
+                    <FaGithub className="w-5 h-5" />
+                  </a>
+                </Magnetic>
+                <Magnetic strength={0.2}>
+                  <a
+                    href={personalInfo.contact.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="p-2 border border-[#ABB2BF]/30 text-[#ABB2BF] hover:text-[#C778DD] hover:border-[#C778DD] transition-colors"
+                  >
+                    <FaLinkedin className="w-5 h-5" />
+                  </a>
+                </Magnetic>
+                <Magnetic strength={0.2}>
+                  <a
+                    href={`mailto:${personalInfo.contact.email}`}
+                    aria-label="Email"
+                    className="p-2 border border-[#ABB2BF]/30 text-[#ABB2BF] hover:text-[#C778DD] hover:border-[#C778DD] transition-colors"
+                  >
+                    <FaEnvelope className="w-5 h-5" />
+                  </a>
+                </Magnetic>
               </div>
-            </div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };

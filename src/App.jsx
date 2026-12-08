@@ -1,10 +1,15 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
-import { Navbar } from './components/common/Navbar';
-import { SocialBar } from './components/common/SocialBar';
-import { Footer } from './components/common/Footer';
-import { BackgroundEffects } from './components/common/BackgroundEffects';
+import { MotionProvider } from './context/MotionContext';
+import { Navbar } from './Components/common/Navbar';
+import { SocialBar } from './Components/common/SocialBar';
+import { Footer } from './Components/common/Footer';
+import { BackgroundEffects } from './Components/common/BackgroundEffects';
+import { SolarBackground } from './Components/common/SolarBackground';
+import { Preloader } from './Components/common/Preloader';
+import { CustomCursor } from './Components/common/CustomCursor';
 
 // Lazy load pages
 const Home = lazy(() => import('./pages/Home'));
@@ -31,8 +36,11 @@ class ErrorBoundary extends React.Component {
         <div className="min-h-screen bg-[#282C33] text-white flex items-center justify-center p-6 font-mono">
           <div className="text-center max-w-md p-8 border border-[#ABB2BF] bg-[#282C33]">
             <h1 className="text-2xl font-bold mb-4 text-[#C778DD]">&lt;Error /&gt;</h1>
-            <p className="text-[#ABB2BF] mb-6 text-xs">An unexpected error occurred. Please refresh or try again.</p>
+            <p className="text-[#ABB2BF] mb-6 text-xs">
+              An unexpected error occurred. Please refresh or try again.
+            </p>
             <button
+              type="button"
               onClick={() => window.location.reload()}
               className="retro-btn"
             >
@@ -59,24 +67,39 @@ const PageLoader = () => (
   </div>
 );
 
+function AppShell() {
+  const location = useLocation();
+
+  return (
+    <div className="relative z-0 min-h-screen bg-transparent text-[#ABB2BF] font-mono flex flex-col justify-between selection:bg-[#C778DD] selection:text-white">
+      <SolarBackground />
+      <Preloader />
+      <CustomCursor />
+      <BackgroundEffects />
+      <SocialBar />
+      <Navbar />
+      <main className="relative z-10 flex-1 overflow-x-clip">
+        <Suspense fallback={<PageLoader />}>
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+            </Routes>
+          </AnimatePresence>
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <div className="min-h-screen bg-[#282C33] text-[#ABB2BF] font-mono flex flex-col justify-between selection:bg-[#C778DD] selection:text-white">
-          <BackgroundEffects />
-          <SocialBar />
-          <Navbar />
-          <main className="relative flex-1">
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/projects" element={<Projects />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-        </div>
+        <MotionProvider>
+          <AppShell />
+        </MotionProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

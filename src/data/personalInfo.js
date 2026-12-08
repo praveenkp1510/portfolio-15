@@ -1,5 +1,4 @@
-import profilePic from '../assets/praveenimg.JPG';
-import resumePdf from '../assets/K P PRAVEEN RESUME (2).pdf';
+import profilePic from '../assets/praveenimg.webp';
 
 export const personalInfo = {
   name: "K P Praveen",
@@ -14,7 +13,9 @@ export const personalInfo = {
     badge: "Open for Opportunities • Front-End Engineer",
     title: "Crafting scalable web & mobile interfaces that elevate user experiences.",
     subtitle: "Front-End Developer with 2+ years of battle-tested experience building high-traffic booking platforms, fintech solutions, and enterprise SaaS dashboards.",
-    description: "Specialized in React.js, React Native, Redux Toolkit, and Tailwind CSS. Proven track record of boosting performance by 25–30% and delivering robust, production-grade applications from Figma to deployment."
+    // COMMENTED OUT (Redux & Figma — uncomment to restore original text):
+    // description: "Specialized in React.js, React Native, Redux Toolkit, and Tailwind CSS. Proven track record of boosting performance by 25–30% and delivering robust, production-grade applications from Figma to deployment."
+    description: "Specialized in React.js, React Native, Tailwind CSS, and Express.js. Proven track record of boosting performance by 25–30% and delivering robust, production-grade applications from concept to deployment."
   },
   stats: [
     { label: "Years Experience", value: "2+" },
@@ -28,7 +29,9 @@ export const personalInfo = {
       "Engineered high-converting booking engines and financial platforms used by thousands daily.",
       "Delivered 20–30% performance gains through code-splitting, memoization, and bundle optimization.",
       "Published production cross-platform apps on Google Play Store with 4.5+ star user ratings.",
-      "Comfortable owning the entire front-end lifecycle: Figma translation, state architecture, API contracts, and CI/CD deployment."
+      // COMMENTED OUT (Figma — uncomment to restore original highlight):
+      // "Comfortable owning the entire front-end lifecycle: Figma translation, state architecture, API contracts, and CI/CD deployment."
+      "Comfortable owning the entire front-end lifecycle: responsive UI implementation, state architecture, API contracts, and CI/CD deployment."
     ],
     location: "Salem, Tamil Nadu, India",
     openToRelocate: true,
@@ -42,7 +45,8 @@ export const personalInfo = {
     github: "https://github.com/praveenkp1510"
   },
   resume: {
-    downloadUrl: resumePdf,
+    // Served from public/resume/K_P_Praveen_Resume.pdf using Vite BASE_URL for GitHub Pages (/portfolio-15/) compatibility
+    downloadUrl: `${import.meta.env.BASE_URL}resume/K_P_Praveen_Resume.pdf`,
     filename: "K_P_Praveen_Resume.pdf"
   }
 };

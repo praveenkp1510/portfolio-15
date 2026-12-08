@@ -1,6 +1,8 @@
 import React from 'react';
-import { FaReact, FaNodeJs, FaFigma, FaGitAlt, FaDatabase } from 'react-icons/fa';
-import { SiTailwindcss, SiJavascript, SiNextdotjs, SiRedux, SiFirebase, SiPostman, SiVite } from 'react-icons/si';
+import { FaReact, FaNodeJs, FaGitAlt, FaDatabase } from 'react-icons/fa';
+// COMMENTED OUT (Figma — uncomment to re-enable): import { FaFigma } from 'react-icons/fa';
+import { SiTailwindcss, SiJavascript, SiNextdotjs, SiExpress, SiFirebase, SiPostman, SiVite } from 'react-icons/si';
+// COMMENTED OUT (Redux — uncomment to re-enable): import { SiRedux } from 'react-icons/si';
 
 const techs = [
   { name: 'React.js', icon: FaReact, color: 'text-cyan-400' },
@@ -8,11 +10,12 @@ const techs = [
   { name: 'Next.js', icon: SiNextdotjs, color: 'text-white' },
   { name: 'JavaScript (ES6+)', icon: SiJavascript, color: 'text-yellow-400' },
   { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-cyan-400' },
-  { name: 'Redux Toolkit', icon: SiRedux, color: 'text-purple-400' },
+  // COMMENTED OUT (Redux — uncomment to re-enable): { name: 'Redux Toolkit', icon: SiRedux, color: 'text-purple-400' },
+  { name: 'Express.js', icon: SiExpress, color: 'text-white' },
   { name: 'Node.js', icon: FaNodeJs, color: 'text-emerald-400' },
   { name: 'Firebase', icon: SiFirebase, color: 'text-amber-400' },
   { name: 'PostgreSQL', icon: FaDatabase, color: 'text-indigo-400' },
-  { name: 'Figma UI/UX', icon: FaFigma, color: 'text-pink-400' },
+  // COMMENTED OUT (Figma — uncomment to re-enable): { name: 'Figma UI/UX', icon: FaFigma, color: 'text-pink-400' },
   { name: 'Git / GitHub', icon: FaGitAlt, color: 'text-orange-400' },
   { name: 'Postman APIs', icon: SiPostman, color: 'text-orange-500' },
   { name: 'Vite', icon: SiVite, color: 'text-purple-400' },

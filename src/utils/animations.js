@@ -1,54 +1,56 @@
+import { MOTION_CONFIG, getTransition } from '../config/motion';
+
 export const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: MOTION_CONFIG.stagger.item,
     },
   },
 };
 
 export const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: getTransition(MOTION_CONFIG.durations.base),
   },
 };
 
 export const slideInFromLeft = {
-  hidden: { opacity: 0, x: -50 },
+  hidden: { opacity: 0, x: -36 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: getTransition(MOTION_CONFIG.durations.base),
   },
 };
 
 export const slideInFromRight = {
-  hidden: { opacity: 0, x: 50 },
+  hidden: { opacity: 0, x: 36 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: getTransition(MOTION_CONFIG.durations.base),
   },
 };
 
 export const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: "easeOut" },
+    transition: getTransition(MOTION_CONFIG.durations.slow),
   },
 };
 
 export const scaleIn = {
-  hidden: { opacity: 0, scale: 0.9 },
+  hidden: { opacity: 0, scale: 0.94 },
   visible: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: getTransition(MOTION_CONFIG.durations.base),
   },
 };

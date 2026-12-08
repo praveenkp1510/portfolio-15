@@ -1,9 +1,9 @@
-import updatedTbsImg from '../assets/UpdatedTBS.png';
-import busstandImg from '../assets/BusstandImg.PNG';
-import tbsNativeImg from '../assets/TBSNative.png';
-import crmImg from '../assets/CRM.png';
-import esmartImg from '../assets/Esmart.png';
-import developerImg from '../assets/developer-program.png';
+import updatedTbsImg from '../assets/UpdatedTBS.webp';
+// COMMENTED OUT (Slender Loris uses null imageUrl): import busstandImg from '../assets/BusstandImg.PNG';
+import tbsNativeImg from '../assets/TBSNative.webp';
+import crmImg from '../assets/CRM.webp';
+import esmartImg from '../assets/Esmart.webp';
+import developerImg from '../assets/developer-program.webp';
 
 export const projects = [
   {
@@ -17,7 +17,7 @@ export const projects = [
     technologies: [
       { name: "React.js", icon: "React" },
       { name: "Tailwind CSS", icon: "Tailwind" },
-      { name: "Redux Toolkit", icon: "Database" },
+      // COMMENTED OUT (Redux — uncomment to re-enable): { name: "Redux Toolkit", icon: "Database" },
       { name: "REST APIs", icon: "Code" }
     ],
     liveLink: "https://thebusstand.com/",
@@ -37,7 +37,7 @@ export const projects = [
       { name: "React Native", icon: "React" },
       { name: "JavaScript (ES6+)", icon: "Javascript" },
       { name: "Firebase Auth", icon: "Database" },
-      { name: "Redux", icon: "Code" }
+      // COMMENTED OUT (Redux — uncomment to re-enable): { name: "Redux", icon: "Code" }
     ],
     appStoreLink: "https://play.google.com/store/apps/details?id=com.thebusstandapp&pcampaignid=web_share",
     liveLink: "https://play.google.com/store/apps/details?id=com.thebusstandapp&pcampaignid=web_share",
@@ -75,7 +75,7 @@ export const projects = [
     technologies: [
       { name: "React.js", icon: "React" },
       { name: "Tailwind CSS", icon: "Tailwind" },
-      { name: "Redux Toolkit", icon: "Database" },
+      // COMMENTED OUT (Redux — uncomment to re-enable): { name: "Redux Toolkit", icon: "Database" },
       { name: "REST APIs", icon: "Code" }
     ],
     liveLink: "#",
@@ -127,7 +127,7 @@ export const projects = [
     tagline: "Session-Based Eco-Tourism & Visitor Ticketing",
     description: "Developed a dynamic public ticketing portal for Slender Loris Zoo sanctuary, featuring timed session bookings, dynamic slot availability counters, and instant ticket PDF generation.",
     usefulForUsers: "Smooth ticket booking for visitors with automated slot locking, interactive park guide UI, and instant barcode confirmation.",
-    imageUrl: busstandImg,
+    imageUrl: null,
     metrics: "Handled 10,000+ Seasonal Bookings",
     technologies: [
       { name: "React.js", icon: "React" },

@@ -1,19 +1,32 @@
 import React, { memo } from 'react';
-import { Hero } from '../components/sections/Hero';
-import { Quote } from '../components/sections/Quote';
-import { Skills } from '../components/sections/Skills';
-import { About } from '../components/sections/About';
-import { Contact } from '../components/sections/Contact';
+import { motion as Motion } from 'framer-motion';
+import { Hero } from '../Components/sections/Hero';
+import { Skills } from '../Components/sections/Skills';
+import { About } from '../Components/sections/About';
+import { Projects } from '../Components/sections/Projects';
+import { Experience } from '../Components/sections/Experience';
+import { Contact } from '../Components/sections/Contact';
+import { routeTransitionVariants } from '../config/motion';
+import { useMotion } from '../hooks/useMotion';
 
 const Home = memo(() => {
+  const { prefersReducedMotion } = useMotion();
+
   return (
-    <>
+    <Motion.div
+      custom={prefersReducedMotion}
+      variants={routeTransitionVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
       <Hero />
-      {/* <Quote /> */}
-      <Skills />
       <About />
+      <Skills />
+      <Projects previewMode />
+      <Experience />
       <Contact />
-    </>
+    </Motion.div>
   );
 });
 

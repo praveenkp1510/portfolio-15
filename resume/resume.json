@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "filename": "K_P_Praveen_Resume",
+    "title": "K P Praveen - Front-End Developer Resume",
+    "author": "K P Praveen",
+    "subject": "Front-End Developer Resume (React.js, React Native, Tailwind CSS, Express.js)",
+    "keywords": [
+      "Front-End Developer",
+      "React.js",
+      "React Native",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Context API",
+      "REST APIs",
+      "Express.js",
+      "Node.js",
+      "PostgreSQL",
+      "Firebase",
+      "Git",
+      "Responsive Design",
+      "Framer Motion",
+      "Postman",
+      "Vite"
+    ]
+  },
+  "palette": {
+    "ink": "#282C33",
+    "muted": "#4A5160",
+    "accent": "#7C3A94",
+    "accentLight": "#C778DD",
+    "border": "#D1D5DB"
+  },
+  "header": {
+    "name": "K P PRAVEEN",
+    "role": "FRONT-END DEVELOPER",
+    "phone": "+91 96885 53316",
+    "email": "praveen1510kp@gmail.com",
+    "location": "Salem, Tamil Nadu, India - 636030",
+    "portfolio": "https://praveenkp1510.github.io/portfolio-15/",
+    "linkedin": "https://www.linkedin.com/in/kppraveen",
+    "github": "https://github.com/praveenkp1510"
+  },
+  "summary": "Front-End Developer with 2+ years of experience architecting scalable web and mobile applications across fintech, booking systems, HRMS, and enterprise accounting domains. Specialized in React.js, React Native, Tailwind CSS, and Express.js, delivering 20-30% performance improvements through code-splitting, lazy loading, memoization, and responsive component-driven UI design.",
+  "skills": [
+    {
+      "category": "Frontend & Core",
+      "items": [
+        "React.js",
+        "JavaScript (ES6+)",
+        "Next.js",
+        "HTML5 / Semantic Web",
+        "CSS3 / Modern Layouts",
+        "TypeScript Basics"
+      ]
+    },
+    {
+      "category": "Mobile & State Management",
+      "items": [
+        "React Native",
+        "Context API & Custom Hooks",
+        "Mobile UI / Navigation",
+        "Google Play Console"
+      ]
+    },
+    {
+      "category": "Styling & UI Frameworks",
+      "items": [
+        "Tailwind CSS",
+        "Express.js",
+        "Framer Motion",
+        "Responsive & Mobile-First Design",
+        "Bootstrap / Ant Design"
+      ]
+    },
+    {
+      "category": "Backend & Dev Tools",
+      "items": [
+        "REST APIs Integration",
+        "Git & GitHub Workflows",
+        "Node.js & Express Basics",
+        "PostgreSQL & Firebase",
+        "Postman & API Testing",
+        "Vite / Webpack Tools"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Front-End Developer",
+      "company": "Kambaa Incorporations",
+      "location": "Coimbatore, Tamil Nadu, India",
+      "period": "Jan 2026 - Present",
+      "bullets": [
+        "Developed a responsive Micro Finance web application covering loan origination, client tracking, transaction history, and report generation using React.js and Tailwind CSS.",
+        "Built dynamic multi-stage KYC and loan application forms with Formik validations, reducing manual data-entry errors across finance operations.",
+        "Engineered the Slender Loris Zoo interactive ticketing portal featuring timed-slot bookings, real-time slot availability counters, and automated ticket passes, handling 10,000+ seasonal bookings.",
+        "Integrated REST APIs for real-time inventory locking, session scheduling, and payment workflows to ensure reliable cross-device checkout."
+      ]
+    },
+    {
+      "role": "Front-End Developer",
+      "company": "Nubiznez Private Limited",
+      "location": "Coimbatore, Tamil Nadu, India",
+      "period": "Feb 2024 - Jan 2026",
+      "bullets": [
+        "Led front-end engineering for E-Smart Accounting integrated with Tally workflows using React.js and Tailwind CSS, cutting manual bookkeeping overhead by 60% across 50+ enterprise clients.",
+        "Built and published the cross-platform TBS Bus Booking Mobile App on Google Play Store using React Native and Firebase Authentication, earning a 4.5-star rating and 25% faster load times.",
+        "Reduced initial load time and UI latency by 20-30% across web and mobile modules via bundle splitting, lazy loading, memoization, and optimized state selectors.",
+        "Architected a modular bus operations CRM dashboard with role-based access control using React.js and Chart.js, reducing operational booking delays by 40%.",
+        "Engineered E-Payroll and ZolveHR enterprise modules alongside Node.js and Express.js backend services, processing 500+ monthly employee salary slips."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "TheBusStand.com Web Platform",
+      "stack": "React.js, Tailwind CSS, REST APIs",
+      "url": "https://thebusstand.com/",
+      "bullet": "Architected responsive seat-mapping and sub-second search modules for high-traffic bus ticketing, driving a 25% increase in mobile booking conversions."
+    },
+    {
+      "name": "TheBusStand Mobile Application",
+      "stack": "React Native, JavaScript (ES6+), Firebase Auth",
+      "url": "https://play.google.com/store/apps/details?id=com.thebusstandapp",
+      "bullet": "Spearheaded cross-platform iOS and Android development with offline boarding pass caching and push notifications, achieving a 4.5-star Google Play Store rating."
+    },
+    {
+      "name": "Enterprise Bus Operations CRM",
+      "stack": "React.js, Tailwind CSS, Chart.js, REST APIs",
+      "url": "",
+      "bullet": "Built a centralized fleet, route, and ticket administration dashboard with role-based access control, cutting operational booking delays by 40%."
+    },
+    {
+      "name": "E-Smart Accounting & Ledger Suite",
+      "stack": "React.js, Tailwind CSS, Node.js, Express.js",
+      "url": "",
+      "bullet": "Engineered a Tally-integrated cloud accounting suite with GST invoicing and real-time P&L dashboards trusted by 50+ enterprise clients."
+    },
+    {
+      "name": "ZolveHR & E-Payroll Portals",
+      "stack": "React.js, Tailwind CSS, Node.js, REST APIs",
+      "url": "",
+      "bullet": "Delivered self-service leave approval pipelines, shift scheduling, and automated payroll computation processing 500+ monthly employee slips."
+    },
+    {
+      "name": "Micro Finance & Slender Loris Zoo Portals",
+      "stack": "React.js, Tailwind CSS, Formik, REST APIs",
+      "url": "",
+      "bullet": "Constructed multi-stage loan origination workflows and timed-slot eco-tourism ticketing supporting 10,000+ seasonal bookings."
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Engineering (B.E.) in Computer Science & Engineering",
+    "institution": "Velalar College of Engineering and Technology",
+    "location": "Erode, Tamil Nadu, India",
+    "period": "2019 - 2023",
+    "details": "CGPA: 8.3 / 10 — Coursework in Data Structures, Algorithms, Software Engineering, and Web Development."
+  },
+  "certifications": [
+    {
+      "name": "React.js Certification",
+      "issuer": "Scalar Topics",
+      "date": "2023",
+      "details": "Advanced React concepts, Hooks architecture, State Management, and Performance Optimization."
+    }
+  ]
+}

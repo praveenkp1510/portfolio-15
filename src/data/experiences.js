@@ -13,7 +13,8 @@ export const experiences = [
       "Integrated seamless REST APIs for real-time inventory locking, instant payment processing, and transaction notifications.",
       "Collaborated directly with executive stakeholders and QA to ensure zero-defect production releases."
     ],
-    skills: ["React.js", "Tailwind CSS", "REST APIs", "Formik", "Redux", "UI/UX"]
+    // COMMENTED OUT (Redux — original skills list): skills: ["React.js", "Tailwind CSS", "REST APIs", "Formik", "Redux", "UI/UX"]
+    skills: ["React.js", "Tailwind CSS", "REST APIs", "Formik", "Context API", "UI/UX"]
   },
   {
     id: "nubiznez",
@@ -29,7 +30,8 @@ export const experiences = [
       "Reduced application initial load times by 25% via asset optimization, bundle splitting, and lazy loading strategies.",
       "Constructed modular UI libraries used across 3 distinct internal enterprise products (E-Payroll, CRM, E-Smart)."
     ],
-    skills: ["React.js", "React Native", "Node.js", "JavaScript (ES6+)", "Tailwind CSS", "Firebase", "Redux Toolkit"]
+    // COMMENTED OUT (Redux — original skills list): skills: ["React.js", "React Native", "Node.js", "JavaScript (ES6+)", "Tailwind CSS", "Firebase", "Redux Toolkit"]
+    skills: ["React.js", "React Native", "Node.js", "Express.js", "JavaScript (ES6+)", "Tailwind CSS", "Firebase"]
   }
 ];
 
@@ -48,10 +50,11 @@ export const certifications = [
     date: "2023",
     description: "Advanced React concepts, Hooks architecture, State Management, and Performance Optimization."
   },
-  {
-    name: "UX/UI Design & Figma",
-    issuer: "Code-soft",
-    date: "2023",
-    description: "Wireframing, interactive prototyping, user research, and modern design systems."
-  }
+  // COMMENTED OUT (Figma — uncomment to re-enable):
+  // {
+  //   name: "UX/UI Design & Figma",
+  //   issuer: "Code-soft",
+  //   date: "2023",
+  //   description: "Wireframing, interactive prototyping, user research, and modern design systems."
+  // }
 ];
